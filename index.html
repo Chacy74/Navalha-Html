@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navalha Barbearia</title>
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+</head>
+<body>
+
+    <header>
+        <p>✂</p>
+        <h1>NAVALHA</h1>
+        <p>Agendamento de Cortes e Barba</p>
+    </header>
+
+    <nav>
+        <a href="index.html" class="ativo">Home</a>
+        <a href="Agendamento.html">Agendar Horário</a>
+        <a href="Agenda.html">Agenda do Dia</a>
+        <a href="Login.html" id="link-login">Entrar</a>
+        <a href="#" id="link-sair" onclick="sair()" style="display:none">Sair</a>
+    </nav>
+
+    <div class="container">
+        <div id="secao-home" style="text-align:center; margin-top: 40px;">
+            <div class="botoes-home">
+                <button id="btn-agendar" onclick="window.location.href='Agendamento.html'">
+                    📅 &nbsp; Agendar Horário &nbsp; ›
+                </button>
+                <button id="btn-agenda" onclick="window.location.href='Agenda.html'">
+                    📋 &nbsp; Agenda do Dia &nbsp; ›
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Navalha Barbearia &copy; - Todos os direitos reservados
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        if (getUsuarioLogado() == null) {
+            window.location.href = 'Login.html';
+        }
+
+        let usuario = getUsuarioLogado();
+        if (usuario != null) {
+            document.getElementById('link-login').style.display = 'none';
+            document.getElementById('link-sair').style.display = 'inline';
+        }
+    </script>
+</body>
+</html>

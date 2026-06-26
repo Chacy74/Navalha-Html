@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navalha Barbearia - Login</title>
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+</head>
+<body>
+
+    <header>
+        <p>✂</p>
+        <h1>NAVALHA</h1>
+        <p>Agendamento de Cortes e Barba</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="Agendamento.html">Agendar Horário</a>
+        <a href="Agenda.html">Agenda do Dia</a>
+        <a href="Login.html" class="ativo">Entrar</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="formulario">
+            <label for="login-tel">Telefone</label>
+            <input type="tel" id="login-tel" placeholder="Seu número de telefone" />
+
+            <label for="login-senha">Senha</label>
+            <input type="password" id="login-senha" placeholder="Sua senha" />
+
+            <p class="msg-erro" id="msg-erro"></p>
+
+            <button id="btn-entrar" onclick="fazerLogin()">Entrar</button>
+
+            <div class="link-rodape">
+                <a href="Cadastro.html">Não tem conta? Cadastre-se</a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        Navalha Barbearia &copy; - Todos os direitos reservados
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        if (getUsuarioLogado() != null) {
+            window.location.href = 'index.html';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key == 'Enter') fazerLogin();
+        });
+    </script>
+</body>
+</html>

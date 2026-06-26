@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navalha Barbearia - Agendamento</title>
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+</head>
+<body>
+
+    <header>
+        <p>✂</p>
+        <h1>NAVALHA</h1>
+        <p>Agendamento de Cortes e Barba</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="Agendamento.html" class="ativo">Agendar Horário</a>
+        <a href="Agenda.html">Agenda do Dia</a>
+        <a href="#" id="link-sair" onclick="sair()">Sair</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="formulario" style="width:100%; max-width:400px;">
+
+            <label for="ag-nome">Nome</label>
+            <input type="text" id="ag-nome" placeholder="Seu nome" />
+
+            <label for="ag-tel">WhatsApp</label>
+            <input type="tel" id="ag-tel" placeholder="Seu número" />
+
+            <label>Serviço</label>
+            <div class="servicos-opcoes">
+                <button class="btn-servico" onclick="selecionarServico(this, 'Corte')">Corte</button>
+                <button class="btn-servico" onclick="selecionarServico(this, 'Barba')">Barba</button>
+            </div>
+
+            <label>Horários Disponíveis</label>
+            <div class="horarios-grade">
+                <button class="btn-horario" onclick="selecionarHorario(this)">8:00</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">8:30</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">9:00</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">9:30</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">10:00</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">10:30</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">11:00</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">11:30</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">13:00</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">13:30</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">14:00</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">14:30</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">15:00</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">15:30</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">16:00</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">16:30</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">17:00</button>
+                <button class="btn-horario" onclick="selecionarHorario(this)">17:30</button>
+            </div>
+
+            <p class="msg-erro" id="msg-erro"></p>
+
+            <button id="btn-confirmar" onclick="confirmarAgendamento()">Confirmar Agendamento</button>
+
+        </div>
+
+    </div>
+
+    <footer>
+        Navalha Barbearia &copy; - Todos os direitos reservados
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        if (getUsuarioLogado() == null) {
+            window.location.href = 'Login.html';
+        }
+
+        window.onload = function() {
+            marcarHorariosOcupados();
+        }
+    </script>
+</body>
+</html>
